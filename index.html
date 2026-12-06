@@ -14,7 +14,7 @@ h1{font-size:23px;letter-spacing:.5px;text-align:center;margin:0 0 14px;color:#f
 input,select,button{font:inherit}input,select{width:100%;background:#0b1322;color:var(--text);border:1px solid #344761;border-radius:10px;padding:11px;outline:none}input:focus,select:focus{border-color:var(--blue)}
 label{display:block;color:#b8c7dc;font-size:12px;margin:10px 0 5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:#06101f}.btn.secondary{background:#23344e;color:var(--text);border:1px solid #3a506f}.btn.danger{background:#49232d;color:#ffdce0;border:1px solid #7b3543}.btn.full{width:100%;margin-top:12px}
 .datebar{display:flex;align-items:center;gap:10px}.datebar input{max-width:190px}
-.tablewrap{width:100%}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}th,td{padding:9px 3px;text-align:right;border-bottom:1px solid #263650;overflow-wrap:anywhere}th{color:#9fb2ce;font-size:10px;font-weight:700}th:first-child,td:first-child{text-align:left;width:25%}th:nth-child(2),td:nth-child(2){width:19%;text-align:right}th:nth-child(3),td:nth-child(3){width:19%}th:nth-child(4),td:nth-child(4){width:17%}th:nth-child(5),td:nth-child(5){width:20%}
+.tablewrap{width:100%;min-width:0;overflow-x:auto}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9px;font-variant-numeric:tabular-nums}th,td{padding:9px 2px;text-align:right;border-bottom:1px solid #263650;white-space:nowrap;overflow-wrap:normal;letter-spacing:-.2px}th{color:#9fb2ce;font-size:9px;font-weight:700}th:first-child,td:first-child{text-align:left;width:20%;white-space:normal;letter-spacing:0}th:nth-child(2),td:nth-child(2){width:22%;text-align:right}th:nth-child(3),td:nth-child(3){width:19%}th:nth-child(4),td:nth-child(4){width:24%}th:nth-child(5),td:nth-child(5){width:15%}
 td:first-child{font-weight:700;color:#dce9fb}.section-title{display:flex;align-items:center;justify-content:space-between;margin:2px 0 9px}.tag{font-size:10px;background:#18375b;color:#9dccff;border-radius:20px;padding:4px 8px;font-weight:800}
 .good{color:var(--green)}.bad{color:var(--red)}.neutral{color:var(--yellow)}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0c1423;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
@@ -25,17 +25,8 @@ nav button{flex:1;max-width:150px;background:none;border:0;color:var(--muted);fo
 .notice{padding:10px;border-radius:10px;background:#14243a;color:#adc9ed;font-size:12px;margin-top:10px}
 .preview{width:100%;max-height:240px;object-fit:contain;background:#080d19;border-radius:10px;margin-top:10px;display:none}
 .empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}
-@media(max-width:380px){.app{padding:11px 8px 88px}table{font-size:10px}th,td{padding:8px 2px}th:first-child,td:first-child{width:24%}th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){width:19%}th:nth-child(4),td:nth-child(4){width:17%}th:nth-child(5),td:nth-child(5){width:21%}.top{padding:13px}h1{font-size:21px}}
+@media(max-width:380px){.app{padding:11px 8px 88px}table{font-size:8px}th,td{padding:8px 1px;letter-spacing:-.3px}th{font-size:8px}th:first-child,td:first-child{width:20%}th:nth-child(2),td:nth-child(2){width:22%}th:nth-child(3),td:nth-child(3){width:19%}th:nth-child(4),td:nth-child(4){width:24%}th:nth-child(5),td:nth-child(5){width:15%}.top{padding:13px}h1{font-size:21px}}
 </style>
-
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#080d19">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Monitoring Sales">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-
 </head>
 <body>
 <div class="app">
@@ -236,14 +227,5 @@ renderDashboard();renderHistory();fillTargets();
 <script>
 /* Tesseract.js is loaded on demand only when the user chooses to read a report photo. */
 </script>
-
-<script>
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW registration failed:', err));
-  });
-}
-</script>
-
 </body>
 </html>
