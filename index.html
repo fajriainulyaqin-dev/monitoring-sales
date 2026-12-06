@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>MONITORING SALES</title>
+<style>
+:root{--bg:#080d19;--panel:#101829;--panel2:#152138;--line:#263650;--blue:#5ca7ff;--text:#edf4ff;--muted:#93a4bd;--green:#55e56f;--red:#ff6472;--yellow:#e5c84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{max-width:760px;margin:auto;padding:16px 12px 92px}.top{padding:17px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#142541,#101829);margin-bottom:13px}
+h1{font-size:23px;letter-spacing:.5px;text-align:center;margin:0 0 14px;color:#fff}.byline{text-align:center;font-size:11px;letter-spacing:.35px;color:var(--muted);margin-top:-10px;margin-bottom:15px}.store{display:grid;grid-template-columns:72px 1fr;gap:6px 9px;font-size:13px}.store b{color:var(--muted);font-weight:600}.store span{font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.panel h2{font-size:16px;margin:0 0 12px}.row{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+input,select,button{font:inherit}input,select{width:100%;background:#0b1322;color:var(--text);border:1px solid #344761;border-radius:10px;padding:11px;outline:none}input:focus,select:focus{border-color:var(--blue)}
+label{display:block;color:#b8c7dc;font-size:12px;margin:10px 0 5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:#06101f}.btn.secondary{background:#23344e;color:var(--text);border:1px solid #3a506f}.btn.danger{background:#49232d;color:#ffdce0;border:1px solid #7b3543}.btn.full{width:100%;margin-top:12px}
+.datebar{display:flex;align-items:center;gap:10px}.datebar input{max-width:190px}
+.tablewrap{width:100%}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}th,td{padding:9px 3px;text-align:right;border-bottom:1px solid #263650;overflow-wrap:anywhere}th{color:#9fb2ce;font-size:10px;font-weight:700}th:first-child,td:first-child{text-align:left;width:25%}th:nth-child(2),td:nth-child(2){width:19%;text-align:right}th:nth-child(3),td:nth-child(3){width:19%}th:nth-child(4),td:nth-child(4){width:17%}th:nth-child(5),td:nth-child(5){width:20%}
+td:first-child{font-weight:700;color:#dce9fb}.section-title{display:flex;align-items:center;justify-content:space-between;margin:2px 0 9px}.tag{font-size:10px;background:#18375b;color:#9dccff;border-radius:20px;padding:4px 8px;font-weight:800}
+.good{color:var(--green)}.bad{color:var(--red)}.neutral{color:var(--yellow)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0c1423;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:150px;background:none;border:0;color:var(--muted);font-size:11px;padding:7px 2px;cursor:pointer}nav button.active{color:var(--blue);font-weight:800}nav .ico{display:block;font-size:18px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}
+.history-item{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}
+.actions{display:flex;gap:6px}.actions button{padding:6px 9px;font-size:11px}
+.notice{padding:10px;border-radius:10px;background:#14243a;color:#adc9ed;font-size:12px;margin-top:10px}
+.preview{width:100%;max-height:240px;object-fit:contain;background:#080d19;border-radius:10px;margin-top:10px;display:none}
+.empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+@media(max-width:380px){.app{padding:11px 8px 88px}table{font-size:10px}th,td{padding:8px 2px}th:first-child,td:first-child{width:24%}th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){width:19%}th:nth-child(4),td:nth-child(4){width:17%}th:nth-child(5),td:nth-child(5){width:21%}.top{padding:13px}h1{font-size:21px}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#080d19">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Monitoring Sales">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+</head>
+<body>
+<div class="app">
+  <section id="dashboard" class="page active">
+    <div class="top">
+      <h1>MONITORING SALES</h1>
+      <div class="byline">By : Fajri Ainul Yaqin</div>
+      <div class="store"><b>KODE</b><span>2J8B</span><b>TOKO</b><span>WARUNG DANAS BARU/F</span><b>TANGGAL</b><span id="headDate">-</span></div>
+    </div>
+    <div class="panel">
+      <div class="datebar"><div style="flex:1"><label for="dashDate">Tanggal laporan</label><input id="dashDate" type="date"></div><button class="btn secondary" id="todayBtn" style="margin-top:22px">Hari ini</button></div>
+      <div class="small" id="monthInfo" style="margin-top:8px"></div>
+      <button class="btn full" id="shareReport"><span style="font-size:16px">↗</span> Share Laporan ke WhatsApp</button>
+    </div>
+    <div class="panel">
+      <div class="section-title"><h2>HARIAN</h2><span class="tag">DAILY</span></div>
+      <div id="dailyTable" class="tablewrap"></div>
+    </div>
+    <div class="panel">
+      <div class="section-title"><h2>MTD</h2><span class="tag">MONTH TO DATE</span></div>
+      <div id="mtdTable" class="tablewrap"></div>
+      <div class="small" style="margin-top:8px">MTD dihitung dari akumulasi data harian yang tersimpan sampai tanggal laporan.</div>
+    </div>
+  </section>
+
+  <section id="input" class="page">
+    <div class="panel">
+      <h2>INPUT DATA SALES</h2>
+      <div class="row" style="gap:7px">
+        <button class="btn" id="manualMode" style="flex:1">Input Manual</button>
+        <button class="btn secondary" id="photoMode" style="flex:1">Upload Foto</button>
+      </div>
+      <div id="manualBox">
+        <label for="entryDate">Tanggal laporan</label><input id="entryDate" type="date">
+        <label for="spd">SPD (Rp per hari)</label><input id="spd" type="number" min="0" placeholder="Contoh: 16569305">
+        <div class="grid2">
+          <div><label for="std">STD (Jumlah transaksi)</label><input id="std" type="number" min="0" placeholder="Contoh: 296"></div>
+          <div><label for="gm">GM (%)</label><input id="gm" type="number" min="0" max="100" step="0.01" placeholder="Contoh: 18.72"></div>
+        </div>
+        <div class="notice">NET SALES dihitung otomatis dari akumulasi SPD sejak tanggal 1. APC dihitung dari NET SALES ÷ STD. Data actual yang sudah tersimpan tidak berubah saat target diperbarui.</div>
+        <button class="btn full" id="saveEntry">Simpan Data</button>
+      </div>
+      <div id="photoBox" style="display:none">
+        <label for="photoFile">Pilih screenshot laporan COS Performance</label>
+        <input id="photoFile" type="file" accept="image/*">
+        <img id="photoPreview" class="preview" alt="Preview laporan">
+        <div class="notice">Pembacaan foto menggunakan OCR di browser. Hasilnya perlu diperiksa karena kualitas gambar dan format laporan dapat memengaruhi akurasi. Isi tanggal, Net Sales, STD, dan GM harian akan dicoba dikenali.</div>
+        <button class="btn full" id="readPhoto">Baca Foto</button>
+        <div id="ocrStatus" class="small" style="margin-top:9px"></div>
+        <button class="btn full" id="useOcr" style="display:none">Gunakan Hasil & Simpan</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="page">
+    <div class="panel">
+      <h2>RIWAYAT SALES</h2>
+      <div class="grid2">
+        <div><label for="historyMonth">Bulan</label><select id="historyMonth"></select></div>
+        <div><label for="historyYear">Tahun</label><select id="historyYear"></select></div>
+      </div>
+      <div id="historyList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="settings" class="page">
+    <div class="panel">
+      <h2>PENGATURAN TARGET BULANAN</h2>
+      <div class="notice">Target berlaku untuk satu bulan penuh. Jika target diubah di tengah bulan, seluruh perhitungan tanggal sebelumnya pada bulan tersebut ikut menggunakan target terbaru.</div>
+      <label for="targetSales">Target NET SALES (Rp/bulan)</label><input id="targetSales" type="number" min="0">
+      <div class="grid2">
+        <div><label for="targetStd">Target STD (per hari)</label><input id="targetStd" type="number" min="0"></div>
+        <div><label for="targetApc">Target APC (Rp)</label><input id="targetApc" type="number" min="0"></div>
+      </div>
+      <label for="targetGm">Target GM (%)</label><input id="targetGm" type="number" min="0" max="100" step="0.01">
+      <button class="btn full" id="saveTargets">Simpan Target</button>
+    </div>
+    <div class="panel">
+      <h2>DATA LOKAL</h2>
+      <div class="small">Data tersimpan di browser pada perangkat ini.</div>
+      <button class="btn danger full" id="resetAll">Reset Semua Data</button>
+    </div>
+  </section>
+</div>
+<nav>
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+  <button data-page="input"><span class="ico">＋</span>Input Data</button>
+  <button data-page="history"><span class="ico">◷</span>Riwayat</button>
+  <button data-page="settings"><span class="ico">⚙</span>Pengaturan</button>
+</nav>
+<script>
+const KEY='cosPerformanceMonitor_v1';
+const defaults={targets:{sales:525972907,std:271,apc:59074,gm:17.45},entries:[]};
+let state=loadState(), editingDate=null, ocrData=null, photoUrl=null, shareReportText='';
+function loadState(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function fmtDate(s){if(!s)return '-';return parseDate(s).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}
+function rup(n){return 'Rp'+Math.round(n||0).toLocaleString('id-ID')}
+function num(n,d=0){return Number(n||0).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function pct(a,t){return t? a/t*100:0}
+function monthDays(s){const d=parseDate(s);return new Date(d.getFullYear(),d.getMonth()+1,0).getDate()}
+function entriesInMonth(s){return state.entries.filter(e=>e.date.slice(0,7)===s.slice(0,7)&&e.date<=s).sort((a,b)=>a.date.localeCompare(b.date))}
+function getEntry(s){return state.entries.find(e=>e.date===s)}
+function table(rows){return `<table><thead><tr><th>INDIKATOR</th><th>TARGET</th><th>ACTUAL</th><th>GAP</th><th>%</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.name}</td><td>${r.target}</td><td>${r.actual}</td><td class="${r.gapValue>=0?'good':'bad'}">${r.gap}</td><td class="${r.rate>=100?'good':'bad'}">${num(r.rate,2)}%</td></tr>`).join('')}</tbody></table>`}
+function renderDashboard(){
+ const s=document.getElementById('dashDate').value||iso(new Date()),e=getEntry(s),t=state.targets,days=monthDays(s),day=parseDate(s).getDate();
+ document.getElementById('headDate').textContent=fmtDate(s);
+ document.getElementById('monthInfo').textContent=`Target harian Net Sales: ${rup(t.sales/days)} · ${day} dari ${days} hari`;
+ const arr=entriesInMonth(s),sumSales=arr.reduce((a,x)=>a+x.spd,0),sumStd=arr.reduce((a,x)=>a+x.std,0),salesToDate=sumSales;
+ const salesToday=e?.spd||0,std=e?.std||0,gm=e?.gm||0,spd=salesToday,apc=std?salesToday/std:0,dailyTarget=t.sales/days;
+ const targetSalesToDate=dailyTarget*day;
+ const daily=[
+ {name:'NET SALES',target:rup(targetSalesToDate),actual:rup(salesToDate),gap:rup(salesToDate-targetSalesToDate),gapValue:salesToDate-targetSalesToDate,rate:pct(salesToDate,targetSalesToDate)},
+ {name:'SPD',target:rup(dailyTarget),actual:rup(spd),gap:rup(spd-dailyTarget),gapValue:spd-dailyTarget,rate:pct(spd,dailyTarget)},
+ {name:'STD',target:num(t.std),actual:num(std),gap:(std-t.std>=0?'+':'')+num(std-t.std),gapValue:std-t.std,rate:pct(std,t.std)},
+ {name:'APC',target:rup(t.apc),actual:rup(apc),gap:rup(apc-t.apc),gapValue:apc-t.apc,rate:pct(apc,t.apc)},
+ {name:'GM',target:num(t.gm,2)+'%',actual:num(gm,2)+'%',gap:(gm-t.gm>=0?'+':'')+num(gm-t.gm,2)+' pp',gapValue:gm-t.gm,rate:pct(gm,t.gm)}
+ ];
+ document.getElementById('dailyTable').innerHTML=table(daily);
+ const elapsed=day,mtdSpd=sumSales/elapsed,mtdStd=sumStd/elapsed,mtdApc=sumStd?sumSales/sumStd:0,mtdGm=sumSales?arr.reduce((a,x)=>a+x.spd*x.gm,0)/sumSales:0;
+ const mtd=[
+ {name:'NET SALES',target:rup(t.sales),actual:rup(sumSales),gap:rup(sumSales-t.sales),gapValue:sumSales-t.sales,rate:pct(sumSales,t.sales)},
+ {name:'SPD',target:rup(dailyTarget),actual:rup(mtdSpd),gap:rup(mtdSpd-dailyTarget),gapValue:mtdSpd-dailyTarget,rate:pct(mtdSpd,dailyTarget)},
+ {name:'STD',target:num(t.std),actual:num(mtdStd,1),gap:(mtdStd-t.std>=0?'+':'')+num(mtdStd-t.std,1),gapValue:mtdStd-t.std,rate:pct(mtdStd,t.std)},
+ {name:'APC',target:rup(t.apc),actual:rup(mtdApc),gap:rup(mtdApc-t.apc),gapValue:mtdApc-t.apc,rate:pct(mtdApc,t.apc)},
+ {name:'GM',target:num(t.gm,2)+'%',actual:num(mtdGm,2)+'%',gap:(mtdGm-t.gm>=0?'+':'')+num(mtdGm-t.gm,2)+' pp',gapValue:mtdGm-t.gm,rate:pct(mtdGm,t.gm)}
+ ];
+ document.getElementById('mtdTable').innerHTML=table(mtd);
+ const makeShareRows=(rows)=>rows.map((r,i)=>`${i+1}. ${r.name} / ${r.target} / ${r.actual} / ${r.gap} / ${num(r.rate,2)}%`).join('\n');
+ shareReportText=`Format laporan COS perfomance SALES..\n\nKODE : 2J8B\nTOKO : WARUNG DANAS BARU/F\nTANGGAL : ${fmtDate(s)}\n\n*HARIAN*\nNO / INDIKATOR / TARGET / ACTUAL / GAP / %\n${makeShareRows(daily)}\n\n*MTD*\nNO / INDIKATOR / TARGET / ACTUAL / GAP / %\n${makeShareRows(mtd)}`;
+}
+function switchPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='dashboard')renderDashboard();if(p==='history')renderHistory();if(p==='settings')fillTargets()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+function resetEntryForm(){editingDate=null;document.getElementById('entryDate').value=document.getElementById('dashDate').value||iso(new Date());document.getElementById('spd').value='';document.getElementById('std').value='';document.getElementById('gm').value='';document.getElementById('saveEntry').textContent='Simpan Data'}
+function saveEntry(){
+ const date=document.getElementById('entryDate').value,spd=Number(document.getElementById('spd').value),std=Number(document.getElementById('std').value),gm=Number(document.getElementById('gm').value);
+ if(!date||!Number.isFinite(spd)||spd<0||!Number.isFinite(std)||std<0||!Number.isFinite(gm)||gm<0||gm>100){alert('Lengkapi tanggal, Net Sales, STD, dan GM dengan angka yang valid.');return}
+ const entry={date,spd,std,gm};const i=state.entries.findIndex(x=>x.date===date);if(i>=0)state.entries[i]=entry;else state.entries.push(entry);state.entries.sort((a,b)=>a.date.localeCompare(b.date));persist();document.getElementById('dashDate').value=date;renderDashboard();resetEntryForm();alert('Data berhasil disimpan.');switchPage('dashboard')
+}
+document.getElementById('saveEntry').onclick=saveEntry;
+document.getElementById('dashDate').value=iso(new Date());document.getElementById('dashDate').addEventListener('change',renderDashboard);document.getElementById('todayBtn').onclick=()=>{document.getElementById('dashDate').value=iso(new Date());renderDashboard()};
+document.getElementById('shareReport').onclick=()=>{
+ if(!shareReportText)renderDashboard();
+ const url='https://wa.me/?text='+encodeURIComponent(shareReportText);
+ window.open(url,'_blank');
+};
+document.getElementById('manualMode').onclick=()=>{document.getElementById('manualBox').style.display='block';document.getElementById('photoBox').style.display='none';document.getElementById('manualMode').className='btn';document.getElementById('photoMode').className='btn secondary'};
+document.getElementById('photoMode').onclick=()=>{document.getElementById('manualBox').style.display='none';document.getElementById('photoBox').style.display='block';document.getElementById('manualMode').className='btn secondary';document.getElementById('photoMode').className='btn'};
+document.getElementById('entryDate').value=iso(new Date());
+function fillTargets(){for(const [id,k] of [['targetSales','sales'],['targetStd','std'],['targetApc','apc'],['targetGm','gm']])document.getElementById(id).value=state.targets[k]}
+document.getElementById('saveTargets').onclick=()=>{const v={sales:Number(targetSales.value),std:Number(targetStd.value),apc:Number(targetApc.value),gm:Number(targetGm.value)};if(Object.values(v).some(x=>!Number.isFinite(x)||x<0)||v.gm>100){alert('Periksa kembali target.');return}state.targets=v;persist();renderDashboard();alert('Target terbaru tersimpan. Seluruh perhitungan bulan terkait langsung diperbarui.')};
+function renderHistory(){
+ const m=historyMonth.value,y=historyYear.value;const arr=state.entries.filter(e=>e.date.startsWith(`${y}-${m}-`)).sort((a,b)=>b.date.localeCompare(a.date));
+ historyList.innerHTML=arr.length?arr.map(e=>`<div class="history-item"><div><b>${fmtDate(e.date)}</b><div class="small">${rup(e.spd)} SPD · ${num(e.std)} STD · GM ${num(e.gm,2)}%</div></div><div class="actions"><button class="btn secondary" onclick="editEntry('${e.date}')">Edit</button><button class="btn danger" onclick="deleteEntry('${e.date}')">Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada data pada bulan ini.</div>';
+}
+const historyMonth=document.getElementById('historyMonth'),historyYear=document.getElementById('historyYear'),historyList=document.getElementById('historyList'),photoFile=document.getElementById('photoFile'),photoPreview=document.getElementById('photoPreview'),ocrStatus=document.getElementById('ocrStatus'),useOcr=document.getElementById('useOcr'),readPhoto=document.getElementById('readPhoto'),targetSales=document.getElementById('targetSales'),targetStd=document.getElementById('targetStd'),targetApc=document.getElementById('targetApc'),targetGm=document.getElementById('targetGm');
+const now=new Date();for(let i=1;i<=12;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=new Date(2020,i-1,1).toLocaleDateString('id-ID',{month:'long'});if(i===now.getMonth()+1)o.selected=true;historyMonth.appendChild(o)}
+for(let y=now.getFullYear()-3;y<=now.getFullYear()+1;y++){const o=document.createElement('option');o.value=y;o.textContent=y;if(y===now.getFullYear())o.selected=true;historyYear.appendChild(o)}
+historyMonth.onchange=historyYear.onchange=renderHistory;
+window.editEntry=(d)=>{const e=getEntry(d);if(!e)return;document.getElementById('entryDate').value=e.date;document.getElementById('spd').value=e.spd;document.getElementById('std').value=e.std;document.getElementById('gm').value=e.gm;document.getElementById('saveEntry').textContent='Perbarui Data';editingDate=d;switchPage('input');document.getElementById('manualMode').click()};
+window.deleteEntry=(d)=>{if(confirm('Hapus laporan '+fmtDate(d)+'?')){state.entries=state.entries.filter(e=>e.date!==d);persist();renderHistory();renderDashboard()}};
+document.getElementById('resetAll').onclick=()=>{if(confirm('Yakin reset seluruh data laporan dan target? Tindakan ini tidak dapat dibatalkan.')){state=structuredClone(defaults);persist();fillTargets();renderDashboard();renderHistory();alert('Semua data berhasil direset.')}};
+document.getElementById('photoFile').onchange=(ev)=>{const f=ev.target.files[0];if(!f)return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);photoPreview.src=photoUrl;photoPreview.style.display='block';ocrStatus.textContent='Foto siap dibaca.';useOcr.style.display='none'};
+document.getElementById('readPhoto').onclick=async()=>{
+ const f=photoFile.files[0];if(!f){alert('Pilih foto laporan terlebih dahulu.');return}
+ ocrStatus.textContent='Memuat OCR dan membaca gambar...';readPhoto.disabled=true;
+ try{
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}
+  const result=await Tesseract.recognize(f,'eng',{logger:m=>{if(m.status==='recognizing text')ocrStatus.textContent='Membaca foto: '+Math.round((m.progress||0)*100)+'%'}});
+  const text=result.data.text;ocrData=extractReport(text);ocrStatus.textContent='Pembacaan selesai. Periksa hasilnya sebelum menyimpan.';useOcr.style.display='block';
+ }catch(err){ocrStatus.textContent='OCR tidak dapat dijalankan. Pastikan internet aktif, atau gunakan input manual.';console.error(err)}
+ finally{readPhoto.disabled=false}
+};
+function extractReport(txt){
+ const lines=txt.split(/\n/).map(x=>x.trim()).filter(Boolean),joined=lines.join(' ');
+ const dateMatch=joined.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2})/);
+ let date=iso(new Date());if(dateMatch){const d=Number(dateMatch[1]),m=Number(dateMatch[2]),y=Number(dateMatch[3]);date=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+ const nums=joined.match(/\d[\d.,]*/g)||[];
+ const clean=n=>Number(String(n).replace(/\./g,'').replace(/,/g,'.'));
+ let sales=null,std=null,gm=null;
+ const findAfter=(label)=>{const re=new RegExp(label+'[^\\d]{0,35}([\\d][\\d.,]*)','i');const m=joined.match(re);return m?clean(m[1]):null};
+ sales=findAfter('SPD');std=findAfter('\\bSTD\\b');gm=findAfter('\\bGM\\b');
+ if(gm!==null&&gm>100)gm=null;
+ return {date,sales,std,gm,raw:txt};
+}
+document.getElementById('useOcr').onclick=()=>{
+ if(!ocrData)return;document.getElementById('entryDate').value=ocrData.date;
+ if(ocrData.sales!==null)document.getElementById('spd').value=ocrData.sales;
+ if(ocrData.std!==null)document.getElementById('std').value=ocrData.std;
+ if(ocrData.gm!==null)document.getElementById('gm').value=ocrData.gm;
+ document.getElementById('manualMode').click();switchPage('input');
+ alert('Hasil OCR dimasukkan ke form manual. Periksa dan koreksi semua angka, lalu tekan Simpan Data.');
+};
+renderDashboard();renderHistory();fillTargets();
+</script>
+<script>
+/* Tesseract.js is loaded on demand only when the user chooses to read a report photo. */
+</script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW registration failed:', err));
+  });
+}
+</script>
+
+</body>
+</html>
